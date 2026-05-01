@@ -1,0 +1,22 @@
+{
+  "name": "outreach-tool",
+  "version": "1.0.0",
+  "description": "Builders Lab outreach pipeline (search -> lead gen -> writing -> Gmail send)",
+  "main": "src/cli.js",
+  "scripts": {
+    "run": "node src/cli.js run",
+    "test:live": "node src/cli.js run --limit 3 --send",
+    "test:dry": "node src/cli.js run --limit 3",
+    "notify:done": "node src/notify-openclaw.js --status done --task outreach-tool-v1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2",
+    "google-auth-library": "^10.6.2",
+    "tldts": "^7.0.28"
+  }
+}

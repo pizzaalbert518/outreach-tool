@@ -1,0 +1,78 @@
+{
+  "project": {
+    "name": "Builders Lab Outreach Tool",
+    "version": "v1"
+  },
+  "criteria": {
+    "testInbox": "pizzaalbert518@gmail.com",
+    "batchSizePerRun": 3,
+    "subjectPrefix": "[TEST-OUTREACH]",
+    "language": "nl",
+    "style": "short-no-bs",
+    "attachmentsEnabled": false,
+    "successDefinition": [
+      "emails received in spam inbox",
+      "companies found actually exist",
+      "emails match company domain/identity",
+      "message is personalized to specific company"
+    ]
+  },
+  "targeting": {
+    "cities": [
+      "Tilburg",
+      "Breda",
+      "Den Bosch",
+      "Eindhoven"
+    ],
+    "maxEmployees": 10,
+    "focus": "niche, less digitalized businesses"
+  },
+  "leadGeneration": {
+    "providers": [
+      "duckduckgo-html"
+    ],
+    "requestTimeoutMs": 15000,
+    "maxResultsPerQuery": 8,
+    "maxPagesPerCompany": 2,
+    "allowedSchemes": [
+      "https:",
+      "http:"
+    ],
+    "blockedHosts": [
+      "bing.com",
+      "duckduckgo.com",
+      "google.com",
+      "wikipedia.org",
+      "facebook.com",
+      "instagram.com",
+      "linkedin.com",
+      "youtube.com",
+      "tiktok.com",
+      "indeed.com",
+      "glassdoor.com",
+      "github.com",
+      "stripchat",
+      "xhamster",
+      "porn",
+      "reddit.com"
+    ]
+  },
+  "sender": {
+    "delayBetweenEmailsMs": 3500,
+    "redirectUri": "http://localhost:3000/oauth/callback",
+    "envSources": [
+      "../../workspace/business-factory/.env",
+      "../.env",
+      ".env"
+    ]
+  },
+  "state": {
+    "preventRepeatLeads": true,
+    "historyFile": "state/sent-history.json"
+  },
+  "scoring": {
+    "domainEmailMatchWeight": 5,
+    "contactKeywordWeight": 2,
+    "cityMentionWeight": 1
+  }
+}
